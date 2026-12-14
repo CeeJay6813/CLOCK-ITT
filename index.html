@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#101827">
+  <title>Clock — Your Time, Clearly</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Clock home"><span class="brand-icon">◷</span> CLOCK</a>
+      <button id="themeButton" class="icon-button" type="button" aria-label="Toggle light and dark theme">☼</button>
+    </header>
+
+    <section class="hero panel">
+      <p class="eyebrow">YOUR LOCAL TIME!!</p>
+      <div class="clock-face" aria-label="Analog clock">
+        <span class="hand hour-hand" id="hourHand"></span>
+        <span class="hand minute-hand" id="minuteHand"></span>
+        <span class="hand second-hand" id="secondHand"></span>
+        <span class="clock-pin"></span>
+      </div>
+      <div class="digital-time" id="digitalTime">--:--:--</div>
+      <div class="date-line" id="dateLine">Loading date…</div>
+      <div class="hero-controls">
+        <span class="timezone" id="timezone">Detecting timezone…</span>
+        <button id="formatButton" class="small-button" type="button">Use 12-hour time</button>
+      </div>
+    </section>
+
+    <nav class="tabs panel" aria-label="Clock tools">
+      <button class="tab active" data-tab="clock" type="button">Clock</button>
+      <button class="tab" data-tab="stopwatch" type="button">Stopwatch</button>
+      <button class="tab" data-tab="timer" type="button">Timer</button>
+    </nav>
+
+    <section id="clockPanel" class="tool-panel panel">
+      <div class="section-heading">
+        <div><p class="eyebrow">AT A GLANCE</p><h2>Time details</h2></div>
+        <span class="live-pill"><span></span> LIVE</span>
+      </div>
+      <div class="detail-grid">
+        <article class="detail-card"><span>Day of the week</span><strong id="dayName">—</strong></article>
+        <article class="detail-card"><span>Day of the year</span><strong id="dayOfYear">—</strong></article>
+        <article class="detail-card"><span>Week number</span><strong id="weekNumber">—</strong></article>
+        <article class="detail-card"><span>UTC offset</span><strong id="utcOffset">—</strong></article>
+      </div>
+    </section>
+
+    <section id="stopwatchPanel" class="tool-panel panel hidden">
+      <p class="eyebrow">MEASURE ELAPSED TIME</p>
+      <h2>Stopwatch</h2>
+      <div class="stopwatch-display" id="stopwatchDisplay">00:00.00</div>
+      <div class="action-row">
+        <button id="lapButton" class="secondary-button" type="button" disabled>Lap</button>
+        <button id="startStopwatch" class="primary-button" type="button">Start</button>
+        <button id="resetStopwatch" class="secondary-button" type="button">Reset</button>
+      </div>
+      <ol id="laps" class="laps" aria-live="polite"></ol>
+    </section>
+
+    <section id="timerPanel" class="tool-panel panel hidden">
+      <p class="eyebrow">COUNT DOWN</p>
+      <h2>Timer</h2>
+      <div class="timer-inputs">
+        <label>Hours<input id="timerHours" type="number" min="0" max="99" value="0"></label>
+        <span>:</span>
+        <label>Minutes<input id="timerMinutes" type="number" min="0" max="59" value="5"></label>
+        <span>:</span>
+        <label>Seconds<input id="timerSeconds" type="number" min="0" max="59" value="0"></label>
+      </div>
+      <div class="timer-display" id="timerDisplay">00:05:00</div>
+      <div class="action-row">
+        <button id="timerReset" class="secondary-button" type="button">Reset</button>
+        <button id="timerStart" class="primary-button" type="button">Start timer</button>
+      </div>
+      <p id="timerMessage" class="timer-message" aria-live="polite">Set a time and start the countdown.</p>
+    </section>
+
+    <footer>Make every second count. <span>Designed for focus.</span></footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
